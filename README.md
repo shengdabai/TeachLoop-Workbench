@@ -1,37 +1,41 @@
 # TeachLoop 学习工作台
 
-本目录是基于 `teach` skill 的本地学习产品。它把任意主题转成一个可执行学习循环：使命、材料、即时回忆、7 天巩固路线、质量检查和导出记录。
+TeachLoop 是一个无需安装依赖的静态学习工具。输入主题、学习目标和自备材料，页面会用固定模板生成即时回忆题、7 天巩固路线和可复制的 Markdown 记录。不需要安装 `teach` skill、登录或配置 API 密钥。
 
-## 运行
+## 本地打开
 
-直接双击 `index.html` 可以打开。需要本地服务时运行：
+下载或克隆后保留目录结构，双击 [index.html](index.html)。也可以在仓库根目录用 Python 3 启动本机预览：
 
-```bash
-cd TeachLoop-Workbench
+```sh
 python3 -m http.server 8127 --bind 127.0.0.1
 ```
 
-然后打开 `http://127.0.0.1:8127/`。
+在浏览器打开 `http://127.0.0.1:8127/`，用完按 Ctrl+C 停止。建议用同一个浏览器和地址打开，避免打开方式或端口变化后找不到之前的记录。
 
-## 工作区结构
+## 完成一次练习
 
-```text
-12-TeachLoop学习工作台/
-├── index.html
-├── styles.css
-├── app.js
-├── MISSION.md
-├── RESOURCES.md
-├── NOTES.md
-├── lessons/
-├── reference/
-├── learning-records/
-└── reviews/
+1. 填写「学习主题」「真实用途」「当前水平」「今天可用时间」和自备材料，点「生成学习循环」。
+2. 先闭卷答题，再对照原材料和页面提示修正。页面用简单的长度规则提示答案是否太短，不判断正确性；材料检查也不验证来源的可信度。
+3. 选择一个 7 天计划任务并留下可复查的产物。「保存快照」记录最多 12 条主题和目标等摘要。「导出记录」打开 Markdown 文本，点「复制」或手动复制后自行保存。应用不会自动写入仓库或生成课程文件。
+
+页面不抓取资料，也不调用模型、上传记录或同步账号。当前主题、材料和答题状态保存在浏览器的本地存储里。若浏览器拒绝存储，可继续练习并导出，但刷新后不保证保留。清空按钮会尝试重置当前页面及本地记录，不会删除已复制的文本或文件。
+
+## 入口与参考
+
+| 入口 | 用途 |
+| --- | --- |
+| [index.html](index.html)、[app.js](app.js)、[styles.css](styles.css) | 应用页面、学习模板与本地记录逻辑、样式 |
+| [MISSION.md](MISSION.md)、[RESOURCES.md](RESOURCES.md)、[NOTES.md](NOTES.md) | 项目目标、`teach` skill 与学习科学资料来源、维护笔记 |
+| [示例课程](lessons/0001-mission-to-practice.html)、[学习循环参考](reference/learning-loop-reference.html) | 静态样例，不会由页面自动改写 |
+| [更新记录](CHANGELOG.md)、[历史验收](reviews/REVIEW-2026-06-12.md) | 已记录的改动和过往验收，不能替代对当前版本的浏览器测试 |
+
+## 验证
+
+使用带内置测试运行器的 Node.js（本次验证为 Node.js 24）在仓库根目录运行：
+
+```sh
+node --check app.js
+node --test tests/app.test.cjs
 ```
 
-## 验收
-
-- `node --check app.js`
-- 本地服务打开首页
-- 桌面和移动视口检查无文本溢出
-- 导出记录弹窗可用
+测试用替身覆盖学习记录、导出、存储异常和复制，不打开真实浏览器。手动检查时，在桌面和窄窗口各生成一次练习，查看导出窗口能否打开且正文可读；用临时主题测试复制和清空。
